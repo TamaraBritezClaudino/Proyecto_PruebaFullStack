@@ -1,7 +1,7 @@
 const express = require('express')
 
 const { sayHello } = require('./controllers/sayHello')
-const { getUsers, registerUser, login, me, getUserById } = require('./controllers/user')
+const { getUsers, registerUser, login, me, getUserById, getUserIsActive } = require('./controllers/user')
 const { isAuth } = require('./middlewares/auth')
 const sequelize = require('./config/db')
 
@@ -28,6 +28,7 @@ server.use((req, res, next) => {
 
 
 server.get('/', sayHello)
+server.get('/users/active', getUserIsActive) //recorda q este tipo de rutas es mejor ponerlas primero para q sequelize no lo confunda con :id
 server.get('/users/:id', isAuth, getUserById)
 server.get('/users', isAuth, getUsers)
 server.get('/me',isAuth, me)

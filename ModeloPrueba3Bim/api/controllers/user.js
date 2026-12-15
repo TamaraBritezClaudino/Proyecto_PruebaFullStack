@@ -10,10 +10,26 @@ const getUsers = async (req, res) => {
 }
 
 const getUserById = async (req, res) => {
-    console.log("hola");
-    
-    const user = await User.findByPk(req.params.id, { attributes: { exclude: 'password' } })
-    res.json(user)
+    const user = await User.findByPk(req.params.id, {
+        attributes: { exclude: ['password'] }
+    });
+
+    if (!user) { //Por si el usuario no existe aparecera este mensaje
+        return res.status(404).json({ message: 'Usuario no encontrado' });
+    }
+
+    res.json(user);
+}
+
+const getUserIsActive = async (req, res) => {
+    const activos = await User.findAll({
+        where: {
+            isActive: true
+        },
+        attributes: { exclude: ['password'] } //No es algo q queramos q se muestre de los usuarios por lo q lo excluimos
+    });
+
+    res.json(activos);
 }
 
 const registerUser = async (req, res) => {
@@ -54,6 +70,7 @@ const me = async (req, res) => {
 module.exports = {
     getUsers,
     getUserById,
+    getUserIsActive,
     registerUser,
     login,
     me

@@ -1,8 +1,8 @@
 const Sequelize = require('sequelize')
 
-const sequelize = new Sequelize('repaso', 'postgres', '1234', {
+const sequelize = new Sequelize('repaso', 'root', '', {
   host: 'localhost',
-  dialect: 'postgres',
+  dialect: 'mysql',
   logging: false
 });
 
