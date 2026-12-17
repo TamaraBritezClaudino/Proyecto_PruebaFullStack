@@ -2,26 +2,28 @@ import Button from '@mui/material/Button';
 import { useEffect } from 'react';
 import axios from 'axios'
 import { useState } from 'react';
+
 function UserList() {
-    const [users, setUsers] = useState([])
+    const [users, setUsers] = useState([]) //Crea y guarda un estado dentro del componente
+    
     useEffect(() => {
         fetchUsers()
     }, [])
+    
     const fetchUsers = async () => {
         const token = localStorage.getItem('token')
-        const response = await axios.get('http://localhost:3000/users', {
+        const response = await axios.get('http://localhost:3000/users', { //De aca es de donde sale users y los componentes del mismo q llamamos más adelante
             headers: {
                 authorization: token
             }
         })
-        setUsers(response.data)
-
+        setUsers(response.data) //contiene los datos de users
     }
 
     return (
         <>
             <h2>Usuarios</h2>
-            {users && users.length !== 0 ? <ul>
+            {users && users.length !== 0 ? <ul> 
                 {
                     users.map((user) => {
                         return (
@@ -31,8 +33,9 @@ function UserList() {
                         )
                     })
                 }
-            </ul> : <h2>Debes estar logueado</h2>}
-
+            </ul> 
+            : <h2>Debes estar logueado</h2>}
+            
         </>
     )
 }

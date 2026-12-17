@@ -1,4 +1,5 @@
 import { Link, Route, Routes, useNavigate } from 'react-router-dom';
+//En esta zona se importan los componentes (partes de la interfaz) de la página y les da un nombre
 import Buscar from './components/Buscarusuario';
 import Login from './components/Login';
 import Register from './components/Register';
@@ -12,7 +13,7 @@ function App() {
     navigate('/login');
   };
 
-  return (
+  return ( //Zona del HEADER
     <div style={styles.appContainer}>
       {/* Navbar Superior */}
       <header style={styles.header}>
@@ -21,9 +22,11 @@ function App() {
           <Link to="/login" style={styles.navLink}>
             Iniciar Sesión
           </Link>
+
           <Link to="/register" style={{ ...styles.navLink, ...styles.navLinkPrimary }}>
             Registrarse
           </Link>
+
           <button style={styles.logoutBtn} onClick={logout}>
             Cerrar Sesión
           </button>
@@ -34,14 +37,14 @@ function App() {
       <main style={styles.mainContent}>
         {/* Panel lateral / Herramientas de Usuarios */}
         <section style={styles.dashboardSection}>
-          <Buscar />
+          <Buscar /> 
           <UserList />
         </section>
 
         {/* Sección de Rutas Dinámicas */}
         <section style={styles.routesSection}>
-          <Routes>
-            <Route element={<Login />} path="/login" />
+          <Routes> 
+            <Route element={<Login />} path="/login"/> 
             <Route element={<Register />} path="/register" />
           </Routes>
         </section>

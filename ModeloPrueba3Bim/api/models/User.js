@@ -20,6 +20,11 @@ const User = sequelize.define('User', {
         type: DataTypes.STRING,
         allowNull: false,
 
+    },
+    isDeleted: {
+        type: DataTypes.BOOLEAN,
+        allowNull:false,
+        defaultValue:false,
     }
 }, {
     timestamps: false,

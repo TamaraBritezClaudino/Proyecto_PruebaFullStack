@@ -6,7 +6,7 @@ function Login() {
     const [email, setEmail] = useState('')
 
     const fetchLogin = async () => {
-        const response = await axios.post('http://localhost:3000/login', {
+        const response = await axios.post('http://localhost:3000/login', { //Se llama al link (el q utilizamos en postman) para q se sepa a q controlador dirigirse dentro de index.js
             password,
             email
         })
