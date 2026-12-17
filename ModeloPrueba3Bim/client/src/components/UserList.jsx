@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useState } from 'react';
 
 function UserList() {
-    const [users, setUsers] = useState([]) //Crea y guarda un estado dentro del componente
+    const [users, setUsers] = useState([]) // users contiene el valor actual, la lista de usuario; setUsers es la funcion q usamos para cambiar ese valor; useState([]) indica q al inicio la lista esta vacia 
     
     useEffect(() => {
         fetchUsers()
